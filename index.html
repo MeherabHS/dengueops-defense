@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>DengueOps Defense Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a viva rehearsal sheet. Left rail of question groups, a reading column of cue cards, charts placed beside the questions they answer. */
+:root {
+  --paper: #f5f8f7; --card: #ffffff; --ink: #13201d; --ink-2: #4a5753; --ink-3: #74807c;
+  --rule: #d9e2df; --accent: #0d6a5b; --accent-soft: #e2efec; --warn: #9a5b00; --warn-soft: #fbf1df;
+  --s-prop: #2a78d6; --s-base: #eb6834; --s-ens: #1baf7a; --grid: #e4ebe9;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0f1615; --card: #16201e; --ink: #e8efed; --ink-2: #b4c1bd; --ink-3: #8a9894;
+  --rule: #2a3735; --accent: #4fc2ab; --accent-soft: #19302b; --warn: #f0b552; --warn-soft: #2e2617;
+  --s-prop: #3987e5; --s-base: #d95926; --s-ens: #199e70; --grid: #22302d; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #0f1615; --card: #16201e; --ink: #e8efed; --ink-2: #b4c1bd; --ink-3: #8a9894;
+  --rule: #2a3735; --accent: #4fc2ab; --accent-soft: #19302b; --warn: #f0b552; --warn-soft: #2e2617;
+  --s-prop: #3987e5; --s-base: #d95926; --s-ens: #199e70; --grid: #22302d; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+header.top { display: grid; gap: 14px; padding-bottom: 22px; border-bottom: 2px solid var(--ink); }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 5vw, 48px); line-height: 1.05; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.lede { max-width: 68ch; color: var(--ink-2); margin: 0; }
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 6px; }
+.num { background: var(--card); border: 1px solid var(--rule); padding: 10px 12px; display: grid; gap: 2px; }
+.num b { font-family: var(--f-display); font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.num span { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); line-height: 1.35; }
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; margin-top: 26px; }
+nav.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); align-self: start; display: grid; gap: 14px; }
+nav.rail a { color: var(--ink); text-decoration: none; font-family: var(--f-display); font-weight: 700; font-size: 15px; display: grid; gap: 2px; padding: 6px 0 6px 10px; border-left: 3px solid var(--rule); }
+nav.rail a small { font-family: var(--f-mono); font-weight: 400; font-size: 11px; color: var(--ink-3); }
+nav.rail a:hover, nav.rail a:focus-visible { border-left-color: var(--accent); outline: none; }
+.controls { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.controls label { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.controls input[type="search"] { font: 14px var(--f-mono); padding: 8px 10px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); width: 100%; }
+button.ghost { font: 600 12px var(--f-mono); padding: 7px 10px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; text-align: left; }
+button.ghost:hover, button.ghost:focus-visible { border-color: var(--accent); outline: none; }
+section.group { display: grid; gap: 14px; padding-bottom: 34px; scroll-margin-top: 20px; }
+section.group > h2 { font-family: var(--f-display); font-size: 26px; font-weight: 800; margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+section.group > h2 small { font-family: var(--f-mono); font-size: 12px; font-weight: 400; color: var(--ink-3); }
+details.q { background: var(--card); border: 1px solid var(--rule); }
+details.q[open] { border-color: var(--ink-3); }
+details.q > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: baseline; }
+details.q > summary::-webkit-details-marker { display: none; }
+details.q > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.qn { font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.qt { font-family: var(--f-display); font-weight: 700; font-size: 18px; line-height: 1.3; }
+.chev { font-family: var(--f-mono); color: var(--ink-3); transition: transform .15s; }
+details.q[open] .chev { transform: rotate(90deg); }
+.tag { font-family: var(--f-mono); font-size: 11px; padding: 2px 6px; border: 1px solid var(--warn); color: var(--warn); background: var(--warn-soft); margin-left: 8px; white-space: nowrap; vertical-align: 2px; }
+.body { padding: 0 16px 16px 16px; display: grid; gap: 12px; }
+.say { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 14px; font-size: 18px; line-height: 1.5; position: relative; }
+.say::before { content: "Say this"; display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+body.practice .say:not(.revealed) { cursor: pointer; }
+body.practice .say:not(.revealed) > p { filter: blur(7px); user-select: none; }
+body.practice .say:not(.revealed)::after { content: "Tap to reveal after answering aloud"; position: absolute; inset: auto 14px 10px auto; font-family: var(--f-mono); font-size: 11px; color: var(--accent); }
+.say p { margin: 0; }
+.row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; }
+.row > b { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding-top: 4px; }
+.row > div { color: var(--ink-2); }
+.row ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+.row.limit > b { color: var(--warn); }
+.mono { font-family: var(--f-mono); font-size: .88em; }
+figure.viz { margin: 0; background: var(--card); border: 1px solid var(--rule); padding: 14px 14px 10px; display: grid; gap: 8px; position: relative; }
+figure.viz h3 { font-family: var(--f-display); font-size: 16px; margin: 0; }
+figure.viz figcaption { font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 520px; height: auto; }
+.chart svg text { fill: var(--ink-2); font-family: var(--f-mono); font-size: 11px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); font: 12px/1.4 var(--f-mono); padding: 6px 8px; white-space: nowrap; z-index: 5; }
+.tip[hidden] { display: none; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.winners { display: grid; gap: 6px; }
+.winners div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 70px; gap: 10px; font-family: var(--f-mono); font-size: 12.5px; padding: 5px 0; border-bottom: 1px dashed var(--rule); align-items: baseline; }
+.winners div span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.winners .head { color: var(--ink-3); border-bottom: 1px solid var(--rule); }
+pre.mermaid { margin: 0; background: transparent; overflow-x: auto; }
+.empty { display: none; font-family: var(--f-mono); color: var(--ink-3); }
+.overview { display: grid; gap: 16px; padding-bottom: 34px; scroll-margin-top: 20px; }
+.overview h2 { font-family: var(--f-display); font-size: 26px; font-weight: 800; margin: 0; }
+.plain { display: grid; gap: 12px; max-width: 72ch; }
+.plain p { margin: 0; }
+.plain h3 { font-family: var(--f-display); font-size: 17px; margin: 6px 0 0; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); background: var(--card); }
+.step { padding: 14px; display: grid; gap: 6px; align-content: start; border-right: 1px solid var(--rule); position: relative; }
+.step:last-child { border-right: 0; background: var(--accent-soft); }
+.step b { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.step strong { font-family: var(--f-display); font-size: 16px; line-height: 1.25; }
+.step span { font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.finding { background: var(--card); border: 1px solid var(--rule); padding: 12px 14px; display: grid; gap: 4px; }
+.finding b { font-family: var(--f-display); font-size: 16px; }
+.finding span { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.finding.warnf { border-color: var(--warn); }
+.message { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 12px 0; font-family: var(--f-display); font-weight: 700; font-size: 20px; line-height: 1.35; text-wrap: balance; max-width: 60ch; }
+dl.gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 18px; margin: 0; }
+dl.gloss div { padding: 9px 0; border-bottom: 1px dashed var(--rule); display: grid; gap: 2px; }
+dl.gloss dt { font-family: var(--f-mono); font-size: 13px; font-weight: 600; color: var(--ink); }
+dl.gloss dd { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+@media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .step:nth-child(2) { border-right: 0; } .step:nth-child(-n+2) { border-bottom: 1px solid var(--rule); } }
+@media (max-width: 460px) { .steps { grid-template-columns: minmax(0, 1fr); } .step { border-right: 0; border-bottom: 1px solid var(--rule); } }
+footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } nav.rail { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); } .controls { grid-column: 1 / -1; } .row { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+@media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Conference defense · Meherab Hossain Shafin · DengueOps AI</div>
+    <h1>Governed AutoML for dengue forecasting in Dhaka: answers to the hard questions</h1>
+    <p class="lede">Each card gives a short spoken answer, the evidence behind it, a follow-up if the panel presses, and the limit to admit before they find it. Every number comes from the committed evidence and the manuscript.</p>
+    <div class="numbers">
+      <div class="num"><b>249</b><span>weekly records, Jan 2022 to Oct 2026</span></div>
+      <div class="num"><b>107</b><span>unseen test weeks, never used for fitting</span></div>
+      <div class="num"><b>214</b><span>ensemble error, cases/week (17% of the weekly mean)</span></div>
+      <div class="num"><b>−145</b><span>vs "repeat last week", cases/week (95% CI 13–291)</span></div>
+      <div class="num"><b>88% / 56%</b><span>outbreak-week coverage, ensemble / selected model</span></div>
+      <div class="num"><b>2 weeks</b><span>longest horizon with demonstrable skill</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Question groups">
+      <a href="#start">Start here<small>the project in plain words</small></a>
+      <a href="#basics">The basics<small>7 questions</small></a>
+      <a href="#trust">Trust and novelty<small>4 questions</small></a>
+      <a href="#data">The data<small>8 questions</small></a>
+      <a href="#safeguards">Validation and safeguards<small>7 questions</small></a>
+      <a href="#method">Methodology<small>7 questions</small></a>
+      <a href="#impact">Impact, limits and ethics<small>7 questions</small></a>
+      <div class="controls">
+        <input type="search" id="filter" placeholder="Filter questions" aria-label="Filter questions">
+        <label for="practice"><input type="checkbox" id="practice"> Practice mode (hide answers)</label>
+        <button class="ghost" id="openall" type="button">Open all cards</button>
+        <button class="ghost" id="closeall" type="button">Close all cards</button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- ========================= START HERE ========================= -->
+      <section class="overview" id="start">
+        <h2>Start here: the project in plain words</h2>
+        <div class="plain">
+          <h3>The problem</h3>
+          <p>Every monsoon, Dhaka's hospitals fill with dengue patients. From January to early August 2023, Bangladesh reported more dengue cases than in the same months of any year since 2000. If planners knew roughly how many admissions to expect two weeks ahead, they could prepare beds and staff in time.</p>
+          <h3>What I built</h3>
+          <p>DengueOps AI is software that forecasts next fortnight's dengue hospital admissions for Dhaka Division. It does four things in order, and the last step is a person, not the computer.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><b>Step 1</b><strong>Check the data</strong><span>Every upload is checked against fixed rules. Missing or impossible values are refused.</span></div>
+          <div class="step"><b>Step 2</b><strong>Try many models</strong><span>The computer tries 13 forecasting methods and tunes them automatically. This is "AutoML".</span></div>
+          <div class="step"><b>Step 3</b><strong>Test them fairly</strong><span>Each model forecasts weeks it has never seen and is compared with simple rules, using proper statistics.</span></div>
+          <div class="step"><b>Step 4</b><strong>A person approves</strong><span>A named officer reviews the evidence and approves one forecast. The decision is recorded.</span></div>
+        </div>
+        <div class="plain">
+          <p>Every rule the system follows is saved in a locked, fingerprinted file, so no one can change a rule quietly. Automatic model search placed under these rules and a human decision is what I call <strong>governed AutoML</strong>.</p>
+          <h3>How I tested it</h3>
+          <p>Like grading a weather forecaster only on days that had not happened yet. Each forecast used only the data available at that time, and was scored on 107 weeks the models never saw, from September 2024 to October 2026. The yardstick was three simple rules anyone could use without a model, such as "next fortnight will look like this week".</p>
+          <h3>What I found</h3>
+        </div>
+        <div class="findings">
+          <div class="finding"><b>Averaging works best</b><span>The average of all models was off by about 214 cases a week, 145 fewer than "repeat last week". That is about 17% of a typical week.</span></div>
+          <div class="finding warnf"><b>The "best" model keeps changing</b><span>Re-running the search with small changes picked a different winner in 8 of 10 runs, so a model picked automatically can't be trusted on its own.</span></div>
+          <div class="finding warnf"><b>Outbreak peaks are underestimated</b><span>Most models forecast too low in the busiest weeks. Planners should read outbreak forecasts as likely too low.</span></div>
+          <div class="finding warnf"><b>Two weeks is the limit</b><span>At three and four weeks ahead, no model was reliably better than the simple rules.</span></div>
+        </div>
+        <p class="message">The message: automated forecasting can help hospitals plan, but only when it is tested honestly and a named person stays accountable for which model is used.</p>
+        <div class="plain"><h3>Words you will hear</h3></div>
+        <dl class="gloss">
+          <div><dt>AutoML</dt><dd>Software that tries and tunes many models automatically instead of a person picking one by hand.</dd></div>
+          <div><dt>Governance</dt><dd>Fixed, recorded rules about who may decide what. Here: the computer proposes, a person approves.</dd></div>
+          <div><dt>Rolling origin</dt><dd>Testing by stepping forward week by week, always training on the past and forecasting the future.</dd></div>
+          <div><dt>Embargo</dt><dd>A gap that stops any future value leaking into training. It enforces the "no peeking" rule.</dd></div>
+          <div><dt>Baseline</dt><dd>A simple rule used as a yardstick: repeat last week, average the last four weeks, or copy the same week last year.</dd></div>
+          <div><dt>Ensemble</dt><dd>The average of several models' forecasts. Here, all 19 learned models with equal weight.</dd></div>
+          <div><dt>MAE</dt><dd>Mean absolute error: on average, how many cases a week the forecast was off by.</dd></div>
+          <div><dt>90% interval</dt><dd>A range meant to contain the true count in 9 weeks out of 10.</dd></div>
+          <div><dt>Diebold–Mariano test</dt><dd>A statistical test of whether one forecaster is really more accurate than another, or just lucky.</dd></div>
+          <div><dt>Holm adjustment</dt><dd>A correction that stops many comparisons from producing false "significant" results by chance.</dd></div>
+          <div><dt>Outbreak week</dt><dd>A test week with at least 2,043 admissions, the busiest quarter of weeks.</dd></div>
+          <div><dt>Unseen weeks</dt><dd>The 107 test weeks never used to fit or choose a model.</dd></div>
+        </dl>
+      </section>
+
+      <!-- ========================= BASICS ========================= -->
+      <section class="group" id="basics">
+        <h2>The basics <small>questions from a general audience</small></h2>
+
+        <details class="q"><summary><span class="qn">B1</span><span class="qt">What is AutoML, and what makes yours "governed"?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>AutoML means the computer tries and tunes many models instead of a person picking one. Mine is governed because the automation only proposes. A named person approves each forecast, the decision is recorded, and every rule is stored in a locked file that the system checks before use.</p></div>
+          <div class="row"><b>Evidence</b><div>13 candidate methods, 22 variants after tuning. An altered rule file, even by one byte, stops the system with an explanation.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">B2</span><span class="qt">Why forecast only two weeks ahead?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Two weeks gives hospitals enough lead time to shift beds and staff, while staying close to current conditions. I also tested one, three and four weeks: beyond two weeks no model was reliably better than the simple rules.</p></div>
+          <div class="row limit"><b>Admit</b><div>"Not demonstrable" is not the same as "impossible". With more data, longer horizons may show skill.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">B3</span><span class="qt">What does an error of 214 cases per week mean in practice?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>On average the forecast was 214 admissions a week away from what actually happened, about 17% of a typical week of 1,247 admissions. Repeating last week's number was off by 359, so the ensemble cut that error by about 40%.</p></div>
+          <div class="row"><b>If pressed</b><div>Errors are larger in outbreak weeks: the selected model averaged 410 there, against 153 in quiet weeks.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">B4</span><span class="qt">Why is the average of all models better than the best single model?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Different models make different mistakes, and averaging cancels some of them. The single best model was only best in hindsight and changed between runs. The average was just as accurate, had better-calibrated intervals, and beat the simple rules in every run at one and two weeks ahead.</p></div>
+          <div class="row"><b>Evidence</b><div>Ensemble MAE 214 vs 218 for the selected model (not detectably different, p = 0.82); interval score 150 vs 163.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">B5</span><span class="qt">If the average works best, why do you still need a person to approve?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Fair question, and the paper says so directly: the results would also support a fixed rule that always issues the ensemble. The approval step is not about accuracy. It is about accountability: someone must be answerable for the forecast a hospital acts on, and the decision must be recorded. That is what WHO guidance and the EU AI Act require.</p></div>
+          <div class="row"><b>Evidence</b><div>For Dhaka, the paper recommends offering the ensemble as the default option in the approval step.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">B6</span><span class="qt">What is the Diebold–Mariano test, in simple words?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>It asks whether one forecaster's errors are really smaller than another's, or whether the gap could be luck. It allows for the fact that forecast errors in neighbouring weeks are related. Because I made many comparisons, I applied Holm's correction so chance doesn't produce false winners.</p></div>
+          <div class="row"><b>Evidence</b><div>Harvey–Leybourne–Newbold small-sample version, checked with four other variance estimators.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">B7</span><span class="qt">What does the 90% interval mean?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>It's the range the system expects to contain the true count in nine weeks out of ten. It's built from the model's own past mistakes, not from an assumed formula. For the ensemble it worked as promised overall, covering 91% of weeks.</p></div>
+          <div class="row limit"><b>Admit</b><div>For the selected model, intervals were too narrow in outbreak weeks, covering 56%.</div></div>
+        </div></details>
+      </section>
+
+      <!-- ========================= TRUST ========================= -->
+      <section class="group" id="trust">
+        <h2>Trust and novelty <small>the opening challenges</small></h2>
+
+        <details class="q" open><summary><span class="qn">Q1</span><span class="qt">Why should anyone trust your forecast?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Not because of a leaderboard. Every forecast was made only with data available at the time, scored on 107 weeks the models never saw, tested against three simple rules with corrected Diebold–Mariano tests, and issued with an interval and a recorded human approval. The ensemble beat "repeat last week" by 145 cases a week, with a 95% confidence interval of 13 to 291.</p></div>
+          <div class="row"><b>Evidence</b><div><ul>
+            <li>Ensemble MAE 214 cases/week (17.1% of the weekly mean); better than all three baselines, Holm-adjusted p ≤ 0.018.</li>
+            <li>Ensemble 90% intervals covered 91% of weeks (target 90%).</li>
+            <li>Every number traces to a fingerprinted evidence file; re-running reproduced it byte for byte.</li></ul></div></div>
+          <div class="row"><b>If pressed</b><div>The advantage over persistence holds under four of five variance estimators. Under the strictest (Newey–West, 8 weeks) the adjusted p rises to 0.064, and the paper reports that.</div></div>
+          <div class="row limit"><b>Admit</b><div>The evaluation is retrospective on revised data. A prospective, pre-registered test is the next step.</div></div>
+        </div></details>
+
+        <figure class="viz" id="viz-diff">
+          <h3>How much better than "repeat last week"?</h3>
+          <div class="chart" data-chart="diff"></div>
+          <figcaption>Paired difference in absolute error from the last-value rule, cases per week, with 95% circular block-bootstrap CI. Left of zero is better. The rule row uses its 80 evaluation weeks.</figcaption>
+        </figure>
+
+        <details class="q"><summary><span class="qn">Q2</span><span class="qt">What happens if your model predicts an outbreak incorrectly?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>It already errs in a known direction: most models under-forecast outbreak weeks, and the paper says so. The system never acts on its own. A named officer approves each forecast, each forecast carries a 90% interval, and when the real count arrives the forecast is scored against it.</p></div>
+          <div class="row"><b>Evidence</b><div><ul>
+            <li>15 of 19 learned models under-forecast outbreak weeks (weeks ≥ 2,043 cases).</li>
+            <li>In outbreak weeks the selected model's 90% interval covered 56% of outcomes; the ensembles' wider intervals covered 88% (14 of 16).</li>
+            <li>Guidance in the paper: treat outbreak-week forecasts as likely too low.</li></ul></div></div>
+          <div class="row"><b>If pressed</b><div>Log-scale intervals covered all 16 outbreak weeks, but only 73–84% of quiet weeks. Phase-aware intervals are listed as future work.</div></div>
+          <div class="row limit"><b>Admit</b><div>The 2023-size epidemic lies only in the training period, so performance in an epidemic that large is untested.</div></div>
+        </div></details>
+
+        <figure class="viz" id="viz-cov">
+          <h3>90% interval coverage, outbreak vs quiet weeks</h3>
+          <div class="legend"><span><i style="background:var(--s-ens)"></i>Mean ensemble</span><span><i style="background:var(--s-prop)"></i>Selected model</span><span><i style="background:var(--s-base)"></i>Repeat last week</span></div>
+          <div class="chart" data-chart="cov"></div>
+          <figcaption>Share of weeks whose observed count fell inside the 90% interval. Dashed line: the 90% target. 16 outbreak and 70 quiet weeks have intervals.</figcaption>
+        </figure>
+
+        <details class="q"><summary><span class="qn">Q3</span><span class="qt">How do you prove your model generalizes beyond historical data?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Within Dhaka, by testing out of time. The model is always trained on the past and scored on later weeks, with an embargo so no future label leaks in, and even the choice of model is nested inside that. Then eleven robustness runs. I don't claim it generalizes to other places; that needs external validation.</p></div>
+          <div class="row"><b>Evidence</b><div><ul>
+            <li>Nested, embargoed rolling origin; 107 outer weeks in four blocks.</li>
+            <li>The ensemble beat all three baselines in every run at one and two weeks ahead (MAE 203–235 at two weeks).</li>
+            <li>On national monthly data the engine ran unchanged, but a naive rule was as good, and that is reported (Supplementary Text S2).</li></ul></div></div>
+          <div class="row limit"><b>Admit</b><div>One division, one country, retrospective. Skill could not be shown beyond two weeks ahead.</div></div>
+        </div></details>
+
+        <figure class="viz" id="viz-h">
+          <h3>Skill fades with horizon</h3>
+          <div class="legend"><span><i style="background:var(--s-ens)"></i>Mean ensemble</span><span><i style="background:var(--s-base)"></i>Repeat last week</span></div>
+          <div class="chart" data-chart="horizon"></div>
+          <figcaption>Mean absolute error by forecast horizon, cases per week, each on its own unseen weeks (110, 107, 104, 101). Filled points: ensemble significantly better than all three baselines; open points: not.</figcaption>
+        </figure>
+
+        <details class="q"><summary><span class="qn">Q4</span><span class="qt">What is genuinely novel about your research?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Not a new algorithm. The novelty is governed AutoML: automated search that may only propose, an accountable human decision for every forecast, and every rule held as a fingerprinted document. Alongside it is an evaluation design that tests the selection rule itself and separates selection optimism from changes in epidemic phase. None of the systems I reviewed combines these.</p></div>
+          <div class="row"><b>Evidence</b><div><ul>
+            <li>Of 11 dengue forecasting studies reviewed, none tested whether differences between models were statistically significant.</li>
+            <li>The matched-control measure shows about half of the tuning-to-test gap is epidemic phase, not selection.</li>
+            <li>In 8 of the 10 re-runs, the search proposed a different model from the main analysis, which is why the choice must be accountable.</li></ul></div></div>
+          <div class="row"><b>If pressed</b><div>Governance is not claimed to improve accuracy. It makes the choice auditable, as the WHO guidance and the EU AI Act require.</div></div>
+          <div class="row limit"><b>Admit</b><div>The effect of the approval step on real decisions was not measured.</div></div>
+        </div></details>
+
+        <figure class="viz">
+          <h3>The "best" model depends on the run</h3>
+          <div class="winners" id="winners"></div>
+          <figcaption>The variant the search proposed in each evaluation, with its MAE in cases per week. The ensemble stayed between 203 and 235 at two weeks in every run.</figcaption>
+        </figure>
+      </section>
+
+      <!-- ========================= DATA ========================= -->
+      <section class="group" id="data">
+        <h2>The data <small>expect these early</small></h2>
+
+        <figure class="viz">
+          <h3>Weekly hospitalized dengue cases, Dhaka Division</h3>
+          <div class="chart" data-chart="series"></div>
+          <figcaption>249 ISO weeks from DGHS daily releases. Shaded: the 107 unseen evaluation weeks (23 Sep 2024 to 5 Oct 2026). The 2023 epidemic lies entirely in training.</figcaption>
+        </figure>
+
+        <details class="q"><summary><span class="qn">Q5</span><span class="qt">How many total records are there?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>249 weekly records, from 3 January 2022 to 5 October 2026, built from about 1,740 daily DGHS releases. The last 107 weeks are the unseen test set.</p></div>
+          <div class="row"><b>Evidence</b><div><ul><li>134 rolling-origin test origins; 107 used as outer evaluation weeks in four blocks of 26–27.</li><li>A separate national monthly series (OpenDengue) was used only for the transfer test: 52 unseen months.</li></ul></div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q6</span><span class="qt">What is the temporal resolution: daily, weekly or monthly?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Weekly. Daily DGHS counts, each covering the 24 hours to 8 a.m., are summed into ISO weeks starting Monday. The forecast target is the count two weeks ahead of the latest available week.</p></div>
+          <div class="row"><b>Evidence</b><div>Each daily release is issued the same or the next day, so a week's total is available within about a day. Climate data are daily and aggregated to the same weeks.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q7</span><span class="qt">How many features are included?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Seventeen, all declared in the dataset contract: four lagged case counts, one eight-week rolling mean, four seasonal terms and eight lagged climate values.</p></div>
+          <div class="row"><b>Evidence</b><div><ul>
+            <li>Cases this week and the three before, on a log(1 + x) scale; 8-week rolling mean.</li>
+            <li>Two yearly sine–cosine pairs for seasonality.</li>
+            <li>Rainfall and mean temperature at lags 0, 4 and 8 weeks; relative humidity at lags 0 and 4.</li></ul></div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q8</span><span class="qt">What percentage of data was missing?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>No week is missing and nothing was imputed. Climate coverage was complete for every week. The one gap I found myself: six days in July 2024 had no value in my compilation, about 0.3% of days, and the conclusions held when I replaced them with the public compilation's values.</p></div>
+          <div class="row"><b>Evidence</b><div>Validation refuses any upload with missing counts or climate values. The six days (18–23 July 2024) were counted as zero, which under-counts two training weeks.</div></div>
+          <div class="row limit"><b>Admit</b><div>After October 2025 there is no second source, so similar gaps there could not be checked.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q9</span><span class="qt">What is the source of the dengue surveillance data?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>The daily dengue press releases of the Directorate General of Health Services. For 2022 and 2023 I used a public compilation of those releases on Kaggle, licensed CC BY 4.0. From 2024 I compiled the releases myself, and I cross-checked the two sources where they overlap.</p></div>
+          <div class="row"><b>Evidence</b><div><ul>
+            <li>The compilation reproduces all 104 weekly values for 2022–2023 exactly.</li>
+            <li>Over 95 overlapping weeks, 76 were identical and the totals differed by 0.8%.</li>
+            <li>Climate: NASA POWER, MERRA-2 reanalysis, one grid point in Dhaka.</li></ul></div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q10</span><span class="qt">Why did you choose this particular period?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>It is the span for which consistent daily releases were available to me: the public compilation from 2022 and my own compilation from 2024. It includes the record 2023 epidemic in training and three later seasons for testing. Extending back to 2019, with DGHS permission, is planned and would add a second large epidemic.</p></div>
+          <div class="row limit"><b>Admit</b><div>A longer series would raise statistical power. With about two years of test weeks, only large differences between models can be detected.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q11</span><span class="qt">Is the dataset publicly available?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Yes. The DGHS releases are public, the 2022–2023 compilation is CC BY 4.0, and the normalized data, code and evidence are in the public GitHub repository.</p></div>
+          <div class="row"><b>Evidence</b><div><span class="mono">github.com/MeherabHS/dengueops-ai-new</span>. OpenDengue (CC BY 4.0) and NASA POWER are public too.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q12</span><span class="qt">Does the dataset represent the entire country or selected regions?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>One region: Dhaka Division, including Dhaka city, where the burden is concentrated. In the first months of 2023, Dhaka city corporation accounted for about half of Bangladesh's reported cases and almost four in five deaths. The national monthly series was used only to show that the engine runs on other data.</p></div>
+          <div class="row limit"><b>Admit</b><div>Accuracy figures should not be assumed for rural divisions or other reporting systems.</div></div>
+        </div></details>
+      </section>
+
+      <!-- ========================= SAFEGUARDS ========================= -->
+      <section class="group" id="safeguards">
+        <h2>Validation and safeguards <small>where engineers will probe</small></h2>
+
+        <figure class="viz">
+          <h3>From upload to one approved forecast</h3>
+<pre class="mermaid">
+flowchart LR
+  A[Upload] --> B{Contract validation}
+  B -- fails --> X[Refused with a plain-language reason]
+  B -- passes --> C[Nested AutoML on rolling origins]
+  C --> D[Evidence card: tests, intervals, outbreak behaviour]
+  D --> E{Named officer decides}
+  E -- rejects --> F[No forecast issued]
+  E -- approves --> G[Exactly one forecast with interval]
+  G --> H[Scored when the real count arrives]
+</pre>
+          <figcaption>Every step reads versioned, fingerprinted rules. An altered rule file stops the step; no default is substituted.</figcaption>
+        </figure>
+
+        <details class="q"><summary><span class="qn">Q13</span><span class="qt">How does your validation engine determine whether a prediction is reliable?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>In two layers. First, data validation: every upload is checked against a versioned contract, and anything incomplete or out of range is refused. Second, reliability is judged from out-of-sample evidence, not from one forecast: rolling-origin errors, tests against simple rules, intervals built from the model's own past errors, and behaviour in outbreak and quiet weeks. The system doesn't label a forecast reliable by itself; the officer decides with that evidence in view.</p></div>
+          <div class="row"><b>Evidence</b><div>Contract checks: file layout, mapped columns, contiguous periods, whole non-negative counts, complete covariates, physical ranges and enough history.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q14</span><span class="qt">What happens when the model produces an unusual forecast?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Nothing happens automatically. The officer sees the forecast, its interval and the evidence card, and can reject it or approve an alternative, which needs an explicit acknowledgement. Forecasts can't be negative by construction, and every issued forecast is later scored against the observed count.</p></div>
+          <div class="row"><b>Evidence</b><div>Monitoring lists revisions to overlapping weeks and shows input drift with the population stability index, reported descriptively only.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q15</span><span class="qt">How do you prevent overfitting?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>By never scoring a model on data it was chosen on. Configurations are tuned on earlier weeks, then judged only on later unseen weeks. I also measured how much optimism tuning still produced instead of assuming none, and compared every model with simple rules.</p></div>
+          <div class="row"><b>Evidence</b><div><ul>
+            <li>Tuning did not significantly improve any of the nine families.</li>
+            <li>Selection optimism against a matched control averaged +31 cases/week.</li>
+            <li>A "simplest adequate model" rule favours simpler models when the evidence can't separate them.</li></ul></div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q16</span><span class="qt">How do you prevent data leakage?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Three ways. Training labels are embargoed, so for a forecast made at week t, every training row satisfies s ≤ t − 2. Features use only the past. And intervals use only errors whose targets had been observed by the forecast date.</p></div>
+          <div class="row"><b>Evidence</b><div>The tuning folds for each block end before the block begins, and the fold-plan code enforces the embargo for every origin.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q17</span><span class="qt">What happens when incoming data is incomplete?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>It is refused. Validation fails closed with a plain-language reason, for example which column is missing for how many weeks. Nothing is imputed and no default is substituted, and an assessment only accepts data validated against the current contract.</p></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q18</span><span class="qt">Does the system have any threshold-based warning mechanism? <span class="tag">answer carefully</span></span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>No automatic outbreak alarm, and that is deliberate. One of the system's rules is that no capability is offered without data to support it, and there is no validated alert threshold for Dhaka yet. Drift in the inputs is shown, but only as information.</p></div>
+          <div class="row"><b>If pressed</b><div>The 2,043 cases/week outbreak definition is an evaluation category, the top quarter of test weeks, not an alarm. A threshold could be added once it is validated locally.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q19</span><span class="qt">How do you distinguish a genuine outbreak signal from a statistical anomaly?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>This is a forecasting system, not an outbreak-detection system, so I don't claim to classify signals. What it gives the officer: impossible values are refused at validation, an observation far outside the 90% interval stands out against the model's own error history, and revisions to recent weeks are listed. The judgement stays with the person who has the epidemiological context.</p></div>
+          <div class="row limit"><b>Admit</b><div>There is no formal anomaly-detection test. That would be a separate study.</div></div>
+        </div></details>
+      </section>
+
+      <!-- ========================= METHOD ========================= -->
+      <section class="group" id="method">
+        <h2>Methodology <small>statisticians will push here</small></h2>
+
+        <details class="q"><summary><span class="qn">Q20</span><span class="qt">Why did you choose this particular methodology?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Because the question is what automated forecasting can honestly claim. A rolling origin reproduces real use, Diebold–Mariano tests ask whether a difference is real, Holm's method controls for many comparisons, and empirical intervals avoid distributional assumptions. All are standard, published methods; the contribution is making them mandatory and verifiable.</p></div>
+          <div class="row"><b>Evidence</b><div>Reporting follows the EPIFORGE 2020 guidelines for epidemic forecasting.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q21</span><span class="qt">Why use SARIMA instead of LSTM, XGBoost or other ML models? <span class="tag">correct the premise</span></span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>I didn't choose SARIMA. SARIMAX was one of thirteen candidates, alongside gradient boosting, the family XGBoost belongs to, plus random forest, extra trees, Poisson and negative binomial regression and splines. The search proposed tuned gradient boosting, and the average of all models was the most robust. I left out deep sequence models such as LSTM because 249 weekly points is too short to train and evaluate them honestly.</p></div>
+          <div class="row"><b>If pressed</b><div>An AutoML benchmark found automated forecasts no better than naive ones on average. Any new model, including an LSTM, can be added as a candidate if it passes the same tests.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q22</span><span class="qt">What is your dependent variable?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>The weekly number of newly hospitalized dengue cases in Dhaka Division, two weeks ahead of the latest available week. It's a count, so every model uses a count-safe target: a log scale with back-transform, or a Poisson or negative binomial likelihood.</p></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q23</span><span class="qt">Which independent variables influence dengue transmission?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>The candidates were recent admissions, season, rainfall, temperature and humidity, with lags up to eight weeks for mosquito development and incubation. For forecasting, recent admissions and season carried most of the signal. Removing the climate inputs had no detectable effect on the same weeks.</p></div>
+          <div class="row"><b>Evidence</b><div>Ensemble MAE 214 with climate, 228 without; Diebold–Mariano p = 0.31.</div></div>
+          <div class="row limit"><b>Admit</b><div>These are forecasting associations, not causal effects, and climate comes from one grid point for a large division.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q24</span><span class="qt">How did you handle missing data?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>No week was missing, so nothing needed imputing, and the system refuses incomplete uploads outright. The six missing days in July 2024 were tested in a sensitivity run with the public compilation's values, and no conclusion changed.</p></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q25</span><span class="qt">How did you handle seasonality?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Four ways. Yearly sine–cosine terms in the features, Fourier seasonality inside SARIMAX, a seasonal baseline that repeats the same week last year, and a separate evaluation of outbreak and quiet weeks.</p></div>
+          <div class="row"><b>Evidence</b><div>The ensemble beat the seasonal baseline after Holm adjustment (p = 0.017).</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">Q26</span><span class="qt">Why did you combine statistical and machine-learning approaches?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Because no single model is best across settings. The forecasting challenges show this, and so did my own runs, where the winner changed with the seed. Statistical models are interpretable, and the Poisson model was within 15 cases a week of the best; machine learning captures nonlinear effects. Since the evidence couldn't separate most of them, a simple average of all nineteen learned models was the most robust choice.</p></div>
+          <div class="row"><b>Evidence</b><div>Only the 4-week moving average was significantly worse than the best variant; 20 of 21 others were not detectably different.</div></div>
+        </div></details>
+      </section>
+
+      <!-- ========================= IMPACT ========================= -->
+      <section class="group" id="impact">
+        <h2>Impact, limits and ethics <small>closing questions</small></h2>
+
+        <details class="q"><summary><span class="qn">I1</span><span class="qt">Is the system used by DGHS or any hospital today? <span class="tag">answer carefully</span></span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>No. It's a research system. All forecasts in the study were produced retrospectively; none was submitted in real time. The next step is a prospective, pre-registered test with real-time data.</p></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">I2</span><span class="qt">How could a hospital planner actually use a forecast?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>By converting admissions into beds. With Little's law, occupied beds are roughly daily admissions times average length of stay. A forecast of 4,822 admissions in a week, with a five-day stay, means about 3,444 occupied beds across Dhaka Division.</p></div>
+          <div class="row"><b>Evidence</b><div>Range 1,862 to 5,394 beds, combining the 90% interval with stays of 3 to 7 days. The stay comes from a study of 336 dengue inpatients at Dhaka Medical College Hospital.</div></div>
+          <div class="row limit"><b>Admit</b><div>This is an illustration, not a capacity assessment. It isn't compared with listed hospital beds.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">I3</span><span class="qt">What are the main limitations?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Five. It is retrospective and not pre-registered. The biggest epidemic, 2023, is only in training. The data are revised values, not what was known in real time. With about two years of test weeks, only large differences can be detected. And the effect of the approval step on decisions was not measured.</p></div>
+          <div class="row"><b>If pressed</b><div>Several analyses, including the ensemble, were added after the main results were known. The paper discloses this.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">I4</span><span class="qt">Is the research ethical, and is anyone's privacy at risk?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>It uses only publicly released, aggregate weekly counts and climate data. No individual-level or identifiable information is involved and there are no human participants, so ethics approval and consent were not sought.</p></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">I5</span><span class="qt">Can others reproduce your results?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Yes. The code, data and evidence are public under the MIT licence. The environment is pinned and every search is seeded. Re-running the full evaluation on my workstation reproduced the evidence file byte for byte.</p></div>
+          <div class="row limit"><b>Admit</b><div>Reproduction on other platforms was not tested; tree models and numerical libraries can differ slightly across systems.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">I6</span><span class="qt">Did you use AI tools in this work? <span class="tag">confirm wording first</span></span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Yes, and it's disclosed. I used Claude to help verify literature, develop analysis code and edit the text. Every output was checked against the primary sources, the evidence files and the automated tests, and I take full responsibility for the content.</p></div>
+          <div class="row limit"><b>Note</b><div>Match this to the final AI-use statement in the manuscript before the talk.</div></div>
+        </div></details>
+
+        <details class="q"><summary><span class="qn">I7</span><span class="qt">What would you do next?</span><span class="chev">›</span></summary><div class="body">
+          <div class="say"><p>Four things. Offer the ensemble as an option in the approval step. Run a prospective, pre-registered weekly evaluation. Extend the data back to 2019 with DGHS permission, adding a second large epidemic. And study how officers use the approval screen, to measure automation bias directly.</p></div>
+        </div></details>
+      </section>
+      <p class="empty" id="empty">No questions match that filter.</p>
+    </main>
+  </div>
+  <footer>Numbers: committed evidence <span class="mono">6f6ea9ca…cb2a1</span>, Table 3 bootstrap results and robustness runs, as reported in the manuscript of 29 November 2026.</footer>
+</div>
+
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(function () {
+  const SERIES_START = "2022-01-03";
+  const CASES = [52, 14, 12, 6, 7, 2, 0, 1, 2, 4, 0, 1, 6, 3, 4, 5, 5, 7, 8, 45, 69, 103, 138, 175, 186, 232, 184, 250, 352, 414, 435, 466, 588, 821, 1139, 1416, 1768, 1995, 2221, 2177, 2871, 3996, 3869, 3876, 3429, 2956, 1902, 1621, 1129, 677, 418, 237, 126, 64, 52, 38, 29, 97, 18, 17, 14, 19, 18, 12, 19, 23, 21, 4, 41, 83, 95, 173, 287, 531, 736, 1354, 1811, 933, 2591, 5318, 7638, 9921, 10367, 10569, 7981, 8133, 8601, 9537, 10037, 9840, 9086, 7998, 7416, 7335, 5794, 5637, 5127, 4071, 3098, 2487, 1603, 920, 572, 341, 191, 159, 75, 53, 59, 54, 26, 25, 33, 33, 29, 36, 42, 29, 28, 93, 78, 49, 74, 91, 60, 67, 85, 92, 84, 137, 177, 317, 152, 443, 601, 532, 778, 869, 1132, 1346, 2194, 2961, 3467, 4103, 3475, 4200, 4097, 4044, 4591, 4405, 3819, 3208, 2288, 1570, 726, 487, 280, 189, 132, 89, 65, 44, 37, 36, 26, 29, 51, 32, 18, 19, 41, 45, 66, 60, 87, 135, 134, 138, 117, 177, 507, 652, 842, 865, 754, 951, 852, 1038, 983, 1060, 1345, 1373, 1829, 2046, 1977, 1907, 2269, 2715, 2990, 3426, 3923, 3329, 2803, 2243, 1883, 1386, 659, 399, 246, 149, 104, 72, 51, 46, 47, 38, 29, 30, 38, 22, 43, 48, 43, 51, 47, 36, 44, 66, 67, 36, 98, 114, 254, 364, 375, 498, 880, 1033, 1230, 1425, 2040, 1856, 2305, 3269, 3840, 4171, 4698, 4756, 5358];
+  const tip = document.getElementById("tip");
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (name, attrs, parent) => { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  function showTip(evt, html) {
+    const fig = evt.target.closest("figure"); const r = fig.getBoundingClientRect();
+    tip.innerHTML = html; tip.hidden = false; fig.appendChild(tip);
+    let x = evt.clientX - r.left + 12, y = evt.clientY - r.top - 34;
+    const w = tip.offsetWidth; if (x + w > r.width - 6) x = evt.clientX - r.left - w - 12;
+    tip.style.left = Math.max(4, x) + "px"; tip.style.top = Math.max(4, y) + "px";
+  }
+  const hideTip = () => { tip.hidden = true; };
+
+  function diffChart(host) {
+    const rows = [
+      ["Mean ensemble", -145, -291, -13, "--s-ens"], ["Selected model (post-selection)", -141, -291, -6, "--s-prop"],
+      ["Real-time selection rule", -45, -189, 74, "--s-prop"], ["Same week last year", 235, -79, 663, "--s-base"], ["4-week moving average", 236, 113, 376, "--s-base"]];
+    const W = 720, H = 40 + rows.length * 44, L = 210, R = 24, x0 = -350, x1 = 700;
+    const sx = (v) => L + (v - x0) / (x1 - x0) * (W - L - R);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Paired difference from the last-value rule with confidence intervals" }, host);
+    [-300, -150, 0, 150, 300, 450, 600].forEach((t) => {
+      el("line", { x1: sx(t), x2: sx(t), y1: 14, y2: H - 22, stroke: css(t === 0 ? "--ink-3" : "--grid"), "stroke-width": t === 0 ? 1.5 : 1 }, svg);
+      const tx = el("text", { x: sx(t), y: H - 6, "text-anchor": "middle" }, svg); tx.textContent = (t > 0 ? "+" : "") + t;
+    });
+    rows.forEach((r, i) => {
+      const y = 34 + i * 44;
+      const lab = el("text", { x: L - 12, y: y + 4, "text-anchor": "end" }, svg); lab.textContent = r[0];
+      el("line", { x1: sx(r[2]), x2: sx(r[3]), y1: y, y2: y, stroke: css(r[4]), "stroke-width": 2, "stroke-linecap": "round" }, svg);
+      el("circle", { cx: sx(r[1]), cy: y, r: 6, fill: css(r[4]), stroke: css("--card"), "stroke-width": 2 }, svg);
+      const hit = el("rect", { x: L, y: y - 18, width: W - L - R, height: 36, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", (e) => showTip(e, `${r[0]}<br>${r[1] > 0 ? "+" : ""}${r[1]} cases/week (95% CI ${r[2]} to ${r[3]})`));
+      hit.addEventListener("mouseleave", hideTip);
+    });
+  }
+
+  function covChart(host) {
+    const groups = [["Outbreak weeks (16)", [0.875, 0.5625, 0.4375]], ["Quiet weeks (70)", [0.914, 0.871, 0.971]]];
+    const names = ["Mean ensemble", "Selected model", "Repeat last week"], cols = ["--s-ens", "--s-prop", "--s-base"];
+    const W = 620, H = 250, L = 46, B = 34, T = 14, bw = 46, gap = 2;
+    const sy = (v) => T + (1 - v) * (H - T - B);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Interval coverage by epidemic phase" }, host);
+    [0, 0.25, 0.5, 0.75, 1].forEach((t) => { el("line", { x1: L, x2: W - 10, y1: sy(t), y2: sy(t), stroke: css("--grid") }, svg); const tx = el("text", { x: L - 8, y: sy(t) + 4, "text-anchor": "end" }, svg); tx.textContent = Math.round(t * 100) + "%"; });
+    el("line", { x1: L, x2: W - 10, y1: sy(0.9), y2: sy(0.9), stroke: css("--ink-3"), "stroke-dasharray": "5 4", "stroke-width": 1.5 }, svg);
+    const t90 = el("text", { x: W - 12, y: sy(0.9) - 6, "text-anchor": "end" }, svg); t90.textContent = "90% target";
+    groups.forEach((g, gi) => {
+      const cx = L + 40 + gi * 270;
+      g[1].forEach((v, i) => {
+        const x = cx + i * (bw + gap), y = sy(v), h = sy(0) - y;
+        el("path", { d: `M${x},${sy(0)} V${y + 4} Q${x},${y} ${x + 4},${y} H${x + bw - 4} Q${x + bw},${y} ${x + bw},${y + 4} V${sy(0)} Z`, fill: css(cols[i]) }, svg);
+        const lab = el("text", { x: x + bw / 2, y: y - 6, "text-anchor": "middle" }, svg); lab.textContent = Math.round(v * 100) + "%";
+        const hit = el("rect", { x, y: T, width: bw, height: sy(0) - T, fill: "transparent" }, svg);
+        hit.addEventListener("mousemove", (e) => showTip(e, `${names[i]}, ${g[0]}<br>coverage ${(v * 100).toFixed(1)}%`)); hit.addEventListener("mouseleave", hideTip);
+        void h;
+      });
+      const gl = el("text", { x: cx + (3 * bw + 2 * gap) / 2, y: H - 10, "text-anchor": "middle" }, svg); gl.textContent = g[0];
+    });
+  }
+
+  function horizonChart(host) {
+    const ens = [155.5, 213.8, 289.8, 356.1], pnv = [219.5, 359.1, 490.8, 637.3], sig = [true, true, false, false];
+    const W = 620, H = 260, L = 50, R = 70, T = 16, B = 34;
+    const sx = (i) => L + i * (W - L - R) / 3, sy = (v) => T + (1 - v / 700) * (H - T - B);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Error by forecast horizon" }, host);
+    [0, 175, 350, 525, 700].forEach((t) => { el("line", { x1: L, x2: W - R + 10, y1: sy(t), y2: sy(t), stroke: css("--grid") }, svg); const tx = el("text", { x: L - 8, y: sy(t) + 4, "text-anchor": "end" }, svg); tx.textContent = t; });
+    [1, 2, 3, 4].forEach((h, i) => { const tx = el("text", { x: sx(i), y: H - 10, "text-anchor": "middle" }, svg); tx.textContent = h + (h === 1 ? " week" : " weeks"); });
+    [[pnv, "--s-base", "Repeat last week"], [ens, "--s-ens", "Mean ensemble"]].forEach(([d, c, n]) => {
+      el("polyline", { points: d.map((v, i) => `${sx(i)},${sy(v)}`).join(" "), fill: "none", stroke: css(c), "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+      d.forEach((v, i) => {
+        const filled = c === "--s-ens" ? sig[i] : true;
+        el("circle", { cx: sx(i), cy: sy(v), r: 5, fill: filled ? css(c) : css("--card"), stroke: css(c), "stroke-width": 2 }, svg);
+      });
+      const end = el("text", { x: sx(3) + 10, y: sy(d[3]) + 4 }, svg); end.textContent = n === "Mean ensemble" ? "Ensemble" : "Last week";
+    });
+    [0, 1, 2, 3].forEach((i) => {
+      const hit = el("rect", { x: sx(i) - 40, y: T, width: 80, height: H - T - B, fill: "transparent" }, svg);
+      hit.addEventListener("mousemove", (e) => showTip(e, `${i + 1}-week horizon<br>ensemble ${ens[i]} · last week ${pnv[i]}<br>${sig[i] ? "significant vs all baselines" : "not detectably better"}`)); hit.addEventListener("mouseleave", hideTip);
+    });
+  }
+
+  function seriesChart(host) {
+    const n = CASES.length, outerStart = n - 107, max = 11000;
+    const W = 760, H = 270, L = 52, R = 14, T = 14, B = 30;
+    const sx = (i) => L + i / (n - 1) * (W - L - R), sy = (v) => T + (1 - v / max) * (H - T - B);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Weekly dengue cases 2022 to 2026" }, host);
+    el("rect", { x: sx(outerStart), y: T, width: sx(n - 1) - sx(outerStart), height: H - T - B, fill: css("--accent-soft") }, svg);
+    const ol = el("text", { x: sx(outerStart) + 6, y: T + 14 }, svg); ol.textContent = "107 unseen weeks";
+    [0, 2500, 5000, 7500, 10000].forEach((t) => { el("line", { x1: L, x2: W - R, y1: sy(t), y2: sy(t), stroke: css("--grid") }, svg); const tx = el("text", { x: L - 8, y: sy(t) + 4, "text-anchor": "end" }, svg); tx.textContent = t.toLocaleString(); });
+    const start = new Date(SERIES_START + "T00:00:00Z");
+    const dateAt = (i) => new Date(start.getTime() + i * 7 * 864e5);
+    [2022, 2023, 2024, 2025, 2026].forEach((y) => { const i = Math.round((Date.UTC(y, 0, 3) - start.getTime()) / (7 * 864e5)); if (i >= 0 && i < n) { const tx = el("text", { x: sx(i), y: H - 10, "text-anchor": "start" }, svg); tx.textContent = y; } });
+    const pts = CASES.map((v, i) => `${sx(i)},${sy(v)}`).join(" ");
+    el("polygon", { points: `${sx(0)},${sy(0)} ${pts} ${sx(n - 1)},${sy(0)}`, fill: css("--s-prop"), "fill-opacity": "0.12" }, svg);
+    el("polyline", { points: pts, fill: "none", stroke: css("--s-prop"), "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    const cross = el("line", { x1: 0, x2: 0, y1: T, y2: H - B, stroke: css("--ink-3"), "stroke-width": 1, visibility: "hidden" }, svg);
+    const dot = el("circle", { r: 4, fill: css("--s-prop"), stroke: css("--card"), "stroke-width": 2, visibility: "hidden" }, svg);
+    const hit = el("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", (e) => {
+      const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * W;
+      const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / (W - L - R) * (n - 1))));
+      cross.setAttribute("x1", sx(i)); cross.setAttribute("x2", sx(i)); cross.setAttribute("visibility", "visible");
+      dot.setAttribute("cx", sx(i)); dot.setAttribute("cy", sy(CASES[i])); dot.setAttribute("visibility", "visible");
+      const d = dateAt(i).toISOString().slice(0, 10);
+      showTip(e, `Week of ${d}<br>${CASES[i].toLocaleString()} cases${i >= outerStart ? " · unseen week" : ""}`);
+    });
+    hit.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); hideTip(); });
+  }
+
+  function winners() {
+    const rows = [["Main analysis", "Gradient boosting, tuned", 218], ["NASA revised climate", "Gradient boosting, tuned", 226], ["No climate inputs", "Poisson GLM, tuned", 234],
+      ["Search seed +1", "Poisson GLM", 233], ["Search seed +2", "Poisson GLM", 233], ["Horizon 1 week", "Extra trees", 158], ["Horizon 3 weeks", "Poisson GLM", 289],
+      ["Horizon 4 weeks", "Poisson GLM, tuned", 332], ["History 52 weeks", "Extra trees", 220], ["History 78 weeks", "Gradient boosting, tuned", 192], ["Kaggle values, 3 weeks", "Gradient boosting", 224]];
+    const host = document.getElementById("winners");
+    host.innerHTML = `<div class="head"><span>Evaluation</span><span>Proposed variant</span><span>MAE</span></div>` + rows.map((r) => `<div><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span></div>`).join("");
+  }
+
+  function drawAll() {
+    document.querySelectorAll(".chart").forEach((h) => { h.innerHTML = ""; });
+    const map = { diff: diffChart, cov: covChart, horizon: horizonChart, series: seriesChart };
+    document.querySelectorAll(".chart").forEach((h) => map[h.dataset.chart] && map[h.dataset.chart](h));
+  }
+  winners(); drawAll();
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+  new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // controls
+  const cards = [...document.querySelectorAll("details.q")];
+  document.getElementById("openall").addEventListener("click", () => cards.forEach((c) => { c.open = true; }));
+  document.getElementById("closeall").addEventListener("click", () => cards.forEach((c) => { c.open = false; }));
+  const practice = document.getElementById("practice");
+  try { practice.checked = localStorage.getItem("dd-practice") === "1"; } catch (e) {}
+  const applyPractice = () => { document.body.classList.toggle("practice", practice.checked); document.querySelectorAll(".say").forEach((s) => s.classList.remove("revealed")); try { localStorage.setItem("dd-practice", practice.checked ? "1" : "0"); } catch (e) {} };
+  practice.addEventListener("change", applyPractice); applyPractice();
+  document.addEventListener("click", (e) => { const s = e.target.closest(".say"); if (s && document.body.classList.contains("practice")) s.classList.add("revealed"); });
+  const filter = document.getElementById("filter");
+  filter.addEventListener("input", () => {
+    const q = filter.value.trim().toLowerCase(); let shown = 0;
+    cards.forEach((c) => { const hit = !q || c.textContent.toLowerCase().includes(q); c.hidden = !hit; if (hit) shown++; if (q && hit) c.open = true; });
+    document.querySelectorAll("figure.viz, #start").forEach((f) => { f.hidden = !!q; });
+    document.getElementById("empty").style.display = shown ? "none" : "block";
+  });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>(function(){var dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);if(window.mermaid){mermaid.initialize({startOnLoad:true,theme:dark?"dark":"neutral",securityLevel:"strict"});}})();</script>
+</body>
+</html>
