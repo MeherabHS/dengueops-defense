@@ -161,6 +161,48 @@ nav.rail .links { display: grid; gap: 14px; }
   .layout { gap: 18px; }
 }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.ready-meter { background: var(--card); border: 1px solid var(--ink-3); padding: 14px; display: grid; gap: 8px; }
+.ready-meter .bar { height: 10px; background: var(--grid); border-radius: 5px; overflow: hidden; }
+.ready-meter .bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.ready-meter b { font-family: var(--f-display); font-size: 20px; }
+.ready-meter small { font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
+.test { background: var(--card); border: 1px solid var(--rule); padding: 16px; display: grid; gap: 12px; }
+.test > h3 { font-family: var(--f-display); font-size: 20px; margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.test > h3 .tn { font-family: var(--f-mono); font-size: 12px; color: var(--accent); border: 1px solid var(--accent); padding: 2px 6px; }
+.test p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+.checks { display: grid; gap: 8px; border-top: 1px dashed var(--rule); padding-top: 10px; }
+.checks label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 15px; color: var(--ink); cursor: pointer; }
+.checks input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+details.reveal { border: 1px solid var(--rule); background: var(--paper); }
+details.reveal > summary { cursor: pointer; padding: 10px 12px; font: 600 13px var(--f-mono); color: var(--accent); list-style: none; }
+details.reveal > summary::-webkit-details-marker { display: none; }
+details.reveal > summary::before { content: "+ "; }
+details.reveal[open] > summary::before { content: "− "; }
+details.reveal > div { padding: 0 12px 12px; display: grid; gap: 8px; color: var(--ink-2); font-size: 15.5px; }
+details.reveal > div p { margin: 0; }
+.drill { display: grid; gap: 8px; }
+.drill-item { border: 1px solid var(--rule); background: var(--paper); padding: 10px 12px; display: grid; gap: 6px; }
+.drill-item .q { font-family: var(--f-display); font-weight: 700; font-size: 16px; }
+.drill-item .why { font-size: 15px; color: var(--ink); }
+.drill-item .why::before { content: "They follow up: "; font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--warn); display: block; margin-bottom: 2px; }
+.story4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.story4 div { border: 1px solid var(--rule); background: var(--paper); padding: 10px; font-family: var(--f-display); font-weight: 700; text-align: center; }
+.story4 div small { display: block; font-family: var(--f-mono); font-weight: 400; font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+.timer { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.timer button { font: 600 14px var(--f-mono); padding: 10px 14px; border: 1px solid var(--accent); background: var(--accent); color: var(--paper); cursor: pointer; min-height: 42px; }
+.timer button.sec { background: var(--card); color: var(--accent); }
+.timer output { font-family: var(--f-display); font-weight: 800; font-size: 28px; font-variant-numeric: tabular-nums; min-width: 3ch; }
+.pattern { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pattern div { border-top: 3px solid var(--accent); background: var(--paper); padding: 10px; display: grid; gap: 4px; }
+.pattern b { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.pattern span { font-size: 15px; color: var(--ink-2); }
+ol.walk { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; counter-reset: w; }
+ol.walk li { counter-increment: w; border: 1px solid var(--rule); background: var(--paper); padding: 10px 12px 10px 46px; position: relative; display: grid; gap: 4px; }
+ol.walk li::before { content: counter(w); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 13px/24px var(--f-mono); text-align: center; }
+ol.walk b { font-family: var(--f-display); font-size: 16px; }
+ol.walk span { color: var(--ink-2); font-size: 15px; }
+ol.walk em { font-style: normal; font-family: var(--f-mono); font-size: 12.5px; color: var(--accent); }
+@media (max-width: 640px) { .story4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pattern { grid-template-columns: minmax(0, 1fr); } }
 footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
 @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } nav.rail { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); } .controls { grid-column: 1 / -1; } .row { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
@@ -188,6 +230,7 @@ footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--rule);
     <nav class="rail" aria-label="Question groups">
       <div class="links">
       <a href="#start">Start here<small>the project in plain words</small></a>
+      <a href="#ready">Am I ready?<small>5 tests, with drills</small></a>
       <a href="#glossary">Every term<small>194 words, with flashcards</small></a>
       <a href="#basics">The basics<small>7 questions</small></a>
       <a href="#trust">Trust and novelty<small>4 questions</small></a>
@@ -234,6 +277,59 @@ footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--rule);
         </div>
         <p class="message">The message: automated forecasting can help hospitals plan, but only when it is tested honestly and a named person stays accountable for which model is used.</p>
         <p class="lede">Unsure of a word? <a href="#glossary">Every term on this page is explained in plain words</a>, with flashcards to test yourself.</p>
+      </section>
+
+      <!-- ========================= AM I READY ========================= -->
+      <section class="overview" id="ready">
+        <h2>Am I ready? Five tests</h2>
+        <p class="lede">Do each test out loud, without looking. Open the model answer only after you have tried. Tick a box when you can do it cold; ticks are saved on this device only.</p>
+        <div class="ready-meter"><b id="ready-score">0 of 0 ready</b><div class="bar"><span id="ready-bar"></span></div><small>Aim for every box ticked twice, on two different days.</small><button class="ghost" id="ready-reset" type="button">Clear my ticks</button></div>
+
+        <div class="test" id="t1">
+          <h3><span class="tn">Test 1</span>Tell the four-line story in under a minute</h3>
+          <p>Use these four cues. Press Start, tell the story aloud as if to a friend, and stop the timer when you finish.</p>
+          <div class="story4"><div>The question<small>what is forecast</small></div><div>Try many models<small>AutoML</small></div><div>The fair exam<small>unseen weeks</small></div><div>A person signs off<small>governance</small></div></div>
+          <div class="timer"><button type="button" id="tm-start">Start 60 seconds</button><button type="button" class="sec" id="tm-stop">Stop</button><output id="tm-out">60</output></div>
+          <details class="reveal"><summary>Show a model story</summary><div><p>I forecast how many dengue patients Dhaka's hospitals will admit two weeks ahead. The software tries thirteen forecasting methods automatically. Each is graded only on 107 weeks it had never seen, against simple rules like "repeat last week". The average of all the methods was best, off by about 214 patients a week, 145 fewer than repeating last week. But the single best method kept changing, most methods guessed too low in outbreak weeks, and skill stopped at two weeks. So the computer only suggests: a named person approves every forecast, and the decision is recorded.</p></div></details>
+          <div class="checks"><label><input type="checkbox" class="rc"> <span>I told it in under 60 seconds</span></label><label><input type="checkbox" class="rc"> <span>I used my own words, not memorized lines</span></label><label><input type="checkbox" class="rc"> <span>I included one number (214, or 145 better) and one limit (outbreaks, or two weeks)</span></label></div>
+        </div>
+
+        <div class="test" id="t2">
+          <h3><span class="tn">Test 2</span>Answer the ten hardest questions with the reason</h3>
+          <p>Say your answer aloud first. The reason matters more than the wording: if you can say why, you can handle any phrasing.</p>
+          <div class="drill"><div class="drill-item"><div class="q">1. Why should anyone trust your forecast?</div><details class="reveal"><summary>Show the reason behind the answer</summary><div><p>Because it was graded fairly: only on weeks it had never seen, against simple rules a planner would use anyway, with a statistical test showing the gain is not luck (ensemble 145 cases/week better than "repeat last week").</p></div></details></div><div class="drill-item"><div class="q">2. How do you prevent data leakage?</div><details class="reveal"><summary>Show the reason behind the answer</summary><div><p>No future information can enter: training only uses rows whose outcome was already known at the forecast date (the embargo), features look only backwards, and intervals use only past errors.</p></div></details></div><div class="drill-item"><div class="q">3. How do you prevent overfitting?</div><details class="reveal"><summary>Show the reason behind the answer</summary><div><p>The settings are chosen on earlier weeks and judged only on later weeks they never saw, and I measured the optimism that remains instead of assuming it away.</p></div></details></div><div class="drill-item"><div class="q">4. Why not LSTM or deep learning?</div><details class="reveal"><summary>Show the reason behind the answer</summary><div><p>249 weekly points is too few to train and fairly test a deep network; even simple models could not be told apart with this much data.</p></div></details></div><div class="drill-item"><div class="q">5. Is there a threshold-based warning?</div><details class="reveal"><summary>Show the reason behind the answer</summary><div><p>No, by design: there is no validated alarm threshold for Dhaka, and the system's rule is never to offer a feature without data to support it.</p></div></details></div><div class="drill-item"><div class="q">6. What is genuinely new?</div><details class="reveal"><summary>Show the reason behind the answer</summary><div><p>Not a new algorithm: the combination of honest, nested testing with a recorded human decision and locked rules, plus testing the selection rule itself.</p></div></details></div><div class="drill-item"><div class="q">7. How do you know it generalizes?</div><details class="reveal"><summary>Show the reason behind the answer</summary><div><p>Within Dhaka over time: always trained on the past, tested on the future, across three seasons and eleven robustness runs. Not across places, which needs external validation.</p></div></details></div><div class="drill-item"><div class="q">8. What if it misses an outbreak?</div><details class="reveal"><summary>Show the reason behind the answer</summary><div><p>Most models forecast too low in outbreak weeks, and the paper says so; the system never acts alone, a person approves, and every forecast is scored when the real count arrives.</p></div></details></div><div class="drill-item"><div class="q">9. If the average works best, why a human?</div><details class="reveal"><summary>Show the reason behind the answer</summary><div><p>For accountability, not accuracy: someone must answer for a forecast that hospitals act on, and the decision must be recorded, as WHO and the EU AI Act require.</p></div></details></div><div class="drill-item"><div class="q">10. What are your main limitations?</div><details class="reveal"><summary>Show the reason behind the answer</summary><div><p>Retrospective and not pre-registered; the 2023 epidemic is only in training; revised data; only large differences are detectable; the approval step's effect was not measured.</p></div></details></div></div>
+          <div class="checks"><label><input type="checkbox" class="rc"> <span>I answered all ten aloud, giving the reason each time</span></label><label><input type="checkbox" class="rc"> <span>I could do it in a different order, picked at random</span></label></div>
+        </div>
+
+        <div class="test" id="t3">
+          <h3><span class="tn">Test 3</span>Survive the second "why"</h3>
+          <p>Each card starts from your first answer. Answer the follow-up before opening the model answer.</p>
+          <div class="drill"><div class="drill-item"><div class="q">Trust: "145 better than repeat last week."</div><div class="why">Why is beating "repeat last week" meaningful?</div><details class="reveal"><summary>Show a model answer</summary><div><p>Because it is what a planner would do with no model at all. Admissions change slowly week to week, so at short horizons it is hard to beat. If a model cannot beat it, the model adds nothing.</p></div></details></div><div class="drill-item"><div class="q">Leakage: "Training rows satisfy s ≤ t − 2."</div><div class="why">Why two weeks and not one?</div><details class="reveal"><summary>Show a model answer</summary><div><p>Because the horizon is two weeks. A training row dated s has its outcome two weeks later, at s + 2. At forecast date t, that outcome is only known if s + 2 ≤ t, that is s ≤ t − 2. The embargo equals the horizon.</p></div></details></div><div class="drill-item"><div class="q">Overfitting: "Settings chosen on earlier weeks."</div><div class="why">Why not tune on all the data and then test?</div><details class="reveal"><summary>Show a model answer</summary><div><p>Then the test weeks would have influenced the choice, and the reported accuracy would be optimistic. That is selection bias. Nesting keeps the test weeks untouched until scoring.</p></div></details></div><div class="drill-item"><div class="q">LSTM: "Too little data."</div><div class="why">Wouldn't deep learning find patterns your models miss?</div><details class="reveal"><summary>Show a model answer</summary><div><p>Possibly, with much more data. But here even the simple models could not be separated: differences under about 180 cases a week were undetectable, so any gain from a complex model could not be shown. It can be added as a candidate if it passes the same tests.</p></div></details></div><div class="drill-item"><div class="q">Warning: "No validated threshold."</div><div class="why">Wouldn't an alarm be more useful anyway?</div><details class="reveal"><summary>Show a model answer</summary><div><p>An unvalidated alarm can cause false alerts or, worse, false reassurance. A threshold has to be checked against real outcomes in Dhaka first. Until then, showing the forecast and its interval is the honest option.</p></div></details></div><div class="drill-item"><div class="q">Novelty: "The combination is new."</div><div class="why">Isn't that just putting known methods together?</div><details class="reveal"><summary>Show a model answer</summary><div><p>The methods are known, and I say so. What is new is that the system enforces them: it will not issue a forecast without the fair test and a recorded approval, and it tests the selection rule itself. None of the systems I reviewed does all of that.</p></div></details></div><div class="drill-item"><div class="q">Generalization: "Out-of-time testing."</div><div class="why">So how do you know it will work next year?</div><details class="reveal"><summary>Show a model answer</summary><div><p>I don't know for certain, and no retrospective study can. Testing on 107 later weeks across three seasons and eleven variations is the strongest past evidence available. A prospective test is the next step.</p></div></details></div><div class="drill-item"><div class="q">Outbreaks: "Most models forecast too low."</div><div class="why">Why do they under-forecast peaks?</div><details class="reveal"><summary>Show a model answer</summary><div><p>A likely reason, not one I tested formally: the models learn from recent counts, and during a fast rise those counts lag the surge, so the forecast trails behind. Most training weeks are also quieter weeks.</p></div></details></div><div class="drill-item"><div class="q">Human: "For accountability."</div><div class="why">Isn't the person just a rubber stamp?</div><details class="reveal"><summary>Show a model answer</summary><div><p>It could become one; people tend to over-trust computers. The screen was designed against that: it shows the evidence, the simplest adequate model and lets every proposal be rejected. Whether that works was not measured, and that is a planned study.</p></div></details></div><div class="drill-item"><div class="q">Limitations: "The 2023 epidemic is only in training."</div><div class="why">Which limitation worries you most?</div><details class="reveal"><summary>Show a model answer</summary><div><p>That one. Forecasts matter most in a huge epidemic, and none occurred in the test weeks. Extending the data back to 2019, with DGHS permission, would add a second large epidemic to test on.</p></div></details></div></div>
+          <div class="checks"><label><input type="checkbox" class="rc"> <span>I answered at least eight follow-ups without opening the answer</span></label><label><input type="checkbox" class="rc"> <span>I can explain the embargo arithmetic (s ≤ t − 2) on paper</span></label></div>
+        </div>
+
+        <div class="test" id="t4">
+          <h3><span class="tn">Test 4</span>Say "I don't know" well</h3>
+          <p>When a question goes beyond the study, use the same three steps every time. It sounds confident because it is honest.</p>
+          <div class="pattern"><div><b>1. What I did</b><span>State what the study actually covered.</span></div><div><b>2. What it shows</b><span>Say what the evidence supports, and where it stops.</span></div><div><b>3. What I'd need</b><span>Name the data or study that would answer it.</span></div></div>
+          <div class="drill"><div class="drill-item"><div class="q">Would it work in Chittagong?</div><details class="reveal"><summary>Show a model answer</summary><div><p>I tested Dhaka Division only, plus a national monthly series to check the software runs on other data. There is no evidence for Chittagong yet. I would need Chittagong's weekly data and the same fair test.</p></div></details></div><div class="drill-item"><div class="q">How much money would hospitals save?</div><details class="reveal"><summary>Show a model answer</summary><div><p>I didn't do an economic analysis; the study measures forecast accuracy, plus an illustration converting admissions to beds. To answer that, I would need a costing study with hospitals.</p></div></details></div><div class="drill-item"><div class="q">How many lives could this save?</div><details class="reveal"><summary>Show a model answer</summary><div><p>The system forecasts admissions, not health outcomes, so I can't say. That would need an intervention study comparing planning with and without the forecasts.</p></div></details></div><div class="drill-item"><div class="q">Is it better than DGHS's own forecasts?</div><details class="reveal"><summary>Show a model answer</summary><div><p>I compared against simple rules, not official forecasts, because I don't have access to any. With DGHS forecasts for the same weeks, the same test would answer it.</p></div></details></div><div class="drill-item"><div class="q">Will climate change make it less accurate?</div><details class="reveal"><summary>Show a model answer</summary><div><p>Over 2022 to 2026, removing the climate inputs made no detectable difference. Long-term effects are outside what four and a half years of data can show; that needs a longer series.</p></div></details></div></div>
+          <div class="checks"><label><input type="checkbox" class="rc"> <span>I answered all five with the three steps</span></label><label><input type="checkbox" class="rc"> <span>I did not guess or invent a number</span></label></div>
+        </div>
+
+        <div class="test" id="t5">
+          <h3><span class="tn">Test 5</span>Explain your own system</h3>
+          <p>Walk through the app as if sharing your screen. For each step, say what happens and why it is built that way.</p>
+          <ol class="walk">
+            <li><b>Sign in and open Forecasting</b><span>Forecasting needs a signed-in user; public pages show only results.</span><em>Why: only an accountable, identified person can approve a forecast.</em></li>
+            <li><b>Upload data and check files</b><span>Weekly cases and climate files are checked against the dataset contract: layout, columns, continuous weeks, whole counts, complete climate, ranges, enough history. Problems come back in plain language.</span><em>Why: bad data is refused at the door, never patched silently.</em></li>
+            <li><b>Assess models</b><span>The job is queued and the Python worker takes over: "Checking the uploaded data", "Tuning models (governed AutoML search)", "Saving the evidence". It takes about five minutes on my workstation.</span><em>Why: the web app never analyses data itself, so every result comes from one tested engine.</em></li>
+            <li><b>Review the evidence</b><span>Tabs show accuracy against the simple rules, significance tests, intervals, outbreak and quiet weeks, rank stability and the simplest adequate model.</span><em>Why: the person decides with the full evidence in view, not a single score.</em></li>
+            <li><b>Approve one forecast</b><span>Approve the recommended model or an alternative, which needs an explicit acknowledgement. Each approval issues exactly one forecast with its interval, and the decision is recorded.</span><em>Why: nothing is adopted automatically, and every decision can be audited later.</em></li>
+            <li><b>Monitor when new data arrives</b><span>Uploading newer data scores earlier forecasts against what happened, lists revised weeks and shows input drift, for information only.</span><em>Why: a forecast is checked against reality, not just trusted.</em></li>
+          </ol>
+          <details class="reveal"><summary>How I built it (likely panel questions)</summary><div><p><b>Stack:</b> a Next.js and TypeScript web app; a Python 3.12 analytics worker with scikit-learn and statsmodels; a file-based evidence store.</p><p><b>Locked rules:</b> every rule is a versioned JSON file checked against a schema. A policy manifest lists each file's SHA-256 fingerprint, and that manifest's own fingerprint is fixed in both the Python and the TypeScript code.</p><p><b>If someone edits a rule file:</b> its fingerprint no longer matches, so the step stops with an explanation and no default is used.</p><p><b>Testing:</b> automated tests cover the guardrails, including no automatic adoption, write-once evidence and frozen rule versions. At the last full check, 647 Python tests and 231 Node tests passed.</p><p><b>Reproducibility:</b> the environment is pinned and the search is seeded, so re-running reproduced the evidence file byte for byte.</p></div></details>
+          <div class="checks"><label><input type="checkbox" class="rc"> <span>I walked through all six steps aloud, with the why for each</span></label><label><input type="checkbox" class="rc"> <span>I can answer: what happens if someone edits a rule file?</span></label><label><input type="checkbox" class="rc"> <span>I can answer: why are the web app and the Python worker separate?</span></label></div>
+        </div>
       </section>
 
       <!-- ========================= GLOSSARY ========================= -->
@@ -704,7 +800,7 @@ flowchart LR
   filter.addEventListener("input", () => {
     const q = filter.value.trim().toLowerCase(); let shown = 0;
     cards.forEach((c) => { const hit = !q || c.textContent.toLowerCase().includes(q); c.hidden = !hit; if (hit) shown++; if (q && hit) c.open = true; });
-    document.querySelectorAll("figure.viz, #start, #glossary").forEach((f) => { f.hidden = !!q; });
+    document.querySelectorAll("figure.viz, #start, #glossary, #ready").forEach((f) => { f.hidden = !!q; });
     document.getElementById("empty").style.display = shown ? "none" : "block";
   });
 
@@ -746,6 +842,24 @@ flowchart LR
   document.getElementById("fl-shuffle").addEventListener("click", shuffle);
   document.getElementById("fl-reset").addEventListener("click", deckFromFilter);
   renderGlossary(); deckFromFilter();
+  // ---------------- readiness checklist and timer
+  const rcs = [...document.querySelectorAll("input.rc")];
+  rcs.forEach((c, i) => { c.id = "rc" + i; });
+  let saved = []; try { saved = JSON.parse(localStorage.getItem("dd-ready") || "[]"); } catch (e) { saved = []; }
+  rcs.forEach((c, i) => { c.checked = !!saved[i]; });
+  function updateReady() {
+    const n = rcs.filter((c) => c.checked).length;
+    document.getElementById("ready-score").textContent = `${n} of ${rcs.length} ready`;
+    document.getElementById("ready-bar").style.width = (rcs.length ? 100 * n / rcs.length : 0) + "%";
+    try { localStorage.setItem("dd-ready", JSON.stringify(rcs.map((c) => c.checked))); } catch (e) {}
+  }
+  rcs.forEach((c) => c.addEventListener("change", updateReady));
+  document.getElementById("ready-reset").addEventListener("click", () => { rcs.forEach((c) => { c.checked = false; }); updateReady(); });
+  updateReady();
+  let tmLeft = 60, tmId = null; const tmOut = document.getElementById("tm-out");
+  document.getElementById("tm-start").addEventListener("click", () => { clearInterval(tmId); tmLeft = 60; tmOut.textContent = "60";
+    tmId = setInterval(() => { tmLeft--; tmOut.textContent = String(tmLeft); if (tmLeft <= 0) { clearInterval(tmId); tmOut.textContent = "Time"; } }, 1000); });
+  document.getElementById("tm-stop").addEventListener("click", () => { clearInterval(tmId); if (tmLeft > 0) tmOut.textContent = `${60 - tmLeft}s`; });
 })();
 </script>
 
